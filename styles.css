@@ -1,130 +1,145 @@
+
+/* CONFIGURACIÓN GENERAL */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Tahoma', 'Segoe UI', Geneva, sans-serif;
-    font-size: 11px;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 13px;
 }
 
 body {
-    background: #0055ea url('https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%2(Windows_XP%).png') no-repeat center center fixed;
-    background-size: cover;
+    background: linear-gradient(135deg, #dcebd5, #edf4e8);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 15px;
 }
 
+/* ELEMENTOS OCULTOS */
 .hidden {
     display: none !important;
 }
 
-/* VENTANA ESTILO WINDOWS XP */
+/* VENTANAS PRINCIPALES */
 .window {
-    background: #ece9d8;
-    border: 3px solid #0055ea;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    background: #f5f7ed;
+    border: 2px solid #527b48;
+    border-radius: 10px;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.2);
     width: 360px;
+    overflow: hidden;
 }
 
 .window-large {
     width: 580px;
+    max-width: 100%;
 }
 
-/* BARRA DE TÍTULO ARO AZUL LUNA */
+/* BARRA SUPERIOR */
 .title-bar {
-    background: linear-gradient(to bottom, #0058e6 0%, #3a93ff 8%, #0055ea 25%, #0045cc 100%);
-    padding: 3px 6px;
+    background: linear-gradient(to right, #477d42, #75a968);
+    padding: 8px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
 }
 
 .title-bar-text {
     color: #ffffff;
     font-weight: bold;
-    font-size: 12px;
-    text-shadow: 1px 1px 1px #000;
+    font-size: 13px;
+    text-shadow: 1px 1px 1px #355c30;
 }
 
+.title-bar-controls {
+    display: flex;
+    gap: 4px;
+}
+
+/* BOTÓN CERRAR */
 .win-btn-close {
-    background: linear-gradient(to bottom, #e7664c 0%, #c0280a 100%);
+    background: #c94d42;
     border: 1px solid #ffffff;
     color: white;
     font-weight: bold;
-    font-size: 10px;
-    width: 18px;
-    height: 18px;
+    font-size: 11px;
+    width: 21px;
+    height: 21px;
     cursor: pointer;
-    border-radius: 3px;
+    border-radius: 4px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .win-btn-close:hover {
-    background: #f0300a;
+    background: #a83229;
 }
 
+/* CUERPO DE LAS VENTANAS */
 .window-body {
-    padding: 12px;
+    padding: 15px;
 }
 
+/* MENSAJE DE BIENVENIDA */
 .welcome-banner {
     display: flex;
     align-items: center;
-    background: #ffffff;
-    border: 1px solid #7f9db9;
-    padding: 8px;
-    margin-bottom: 12px;
+    background: #e8f1e3;
+    border: 1px solid #b5cdaa;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #355c30;
 }
 
-/* CAMPOS DE FORMULARIO CON RELIEVE INVERTIDO */
+/* CAMPOS DEL FORMULARIO */
 .field-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
 }
 
 .field-row label {
     font-weight: bold;
-    color: #000;
+    color: #355c30;
 }
 
 input[type="text"],
 input[type="password"] {
-    border: 2px solid #7f9db9;
-    padding: 4px;
+    border: 1px solid #a7c69c;
+    border-radius: 5px;
+    padding: 7px;
     background-color: #ffffff;
     outline: none;
     width: 220px;
+    color: #333333;
 }
 
 input[type="text"]:focus,
 input[type="password"]:focus {
-    border-color: #e59700;
+    border-color: #477d42;
+    box-shadow: 0 0 4px rgba(71, 125, 66, 0.3);
 }
 
-/* BOTONES ESTILO XP */
+/* BOTONES GENERALES */
 .xp-button {
-    background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 86%, #d8d0c5 100%);
-    border: 1px solid #003c74;
-    border-radius: 3px;
-    padding: 4px 14px;
+    background: linear-gradient(to bottom, #ffffff, #e5eddf);
+    border: 1px solid #7b9e70;
+    border-radius: 5px;
+    padding: 7px 16px;
     cursor: pointer;
-    font-weight: normal;
-    color: #000;
-    box-shadow: inset 0 -1px 2px rgba(0,0,0,0.2);
+    color: #355c30;
+    transition: background 0.2s;
 }
 
 .xp-button:hover {
-    background: linear-gradient(to bottom, #fff8e5 0%, #fbe1a1 86%, #f6c867 100%);
-    border-color: #e59700;
+    background: #dcebd5;
+    border-color: #477d42;
 }
 
 .xp-button.primary {
@@ -132,92 +147,109 @@ input[type="password"]:focus {
     border-width: 2px;
 }
 
+/* DISTRIBUCIÓN DE BOTONES */
 .button-row {
     display: flex;
     justify-content: flex-end;
-    margin-top: 10px;
+    margin-top: 12px;
+    gap: 8px;
 }
 
-/* BARRA DE HERRAMIENTAS Y GROUPBOX */
+/* BARRA DE INFORMACIÓN */
 .xp-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #f1efe2;
-    border: 1px solid #aca899;
-    padding: 6px 10px;
-    margin-bottom: 12px;
+    background: #e8f1e3;
+    border: 1px solid #b5cdaa;
+    border-radius: 5px;
+    padding: 9px 12px;
+    margin-bottom: 15px;
+    color: #355c30;
+    font-weight: bold;
 }
 
+/* CONTENEDORES DE CONTENIDO */
 .xp-groupbox {
-    border: 1px solid #d0d0bf;
-    border-radius: 4px;
-    padding: 10px;
-    background: #fbfbf9;
+    border: 1px solid #b5cdaa;
+    border-radius: 7px;
+    padding: 12px;
+    background: #ffffff;
 }
 
 .xp-groupbox legend {
-    color: #003399;
+    color: #477d42;
     font-weight: bold;
-    padding: 0 4px;
+    padding: 0 6px;
 }
 
-/* REJILLA DE FRUTAS */
+/* CATÁLOGO DE FRUTAS */
 .catalogo-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 10px;
 }
 
 .fruta-xp-btn {
-    background: #ffffff;
-    border: 1px solid #7f9db9;
-    padding: 8px;
+    background: #f7faf4;
+    border: 1px solid #a7c69c;
+    border-radius: 6px;
+    padding: 12px 8px;
     text-align: center;
     cursor: pointer;
     font-weight: bold;
+    color: #355c30;
+    transition: all 0.2s ease;
 }
 
 .fruta-xp-btn:hover {
-    background: #e5f1fb;
-    border-color: #0054e3;
+    background: #e8f1e3;
+    border-color: #477d42;
+    transform: translateY(-2px);
 }
 
+/* FRUTA SELECCIONADA */
 .fruta-xp-btn.selected {
-    background: #316ac5;
+    background: #6b9e5d;
     color: #ffffff;
-    border-color: #002d96;
+    border-color: #416d38;
 }
 
-/* LISTA SELECCIONADA */
+/* LISTA DE FRUTAS SELECCIONADAS */
 .xp-list {
     list-style: none;
 }
 
 .xp-item {
-    background: #ffffff;
-    border: 1px solid #7f9db9;
-    padding: 6px 10px;
-    margin-bottom: 6px;
+    background: #f7faf4;
+    border: 1px solid #b5cdaa;
+    border-radius: 5px;
+    padding: 9px 12px;
+    margin-bottom: 7px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: #355c30;
 }
 
-/* MODAL / DIÁLOGO */
+/* VENTANA EMERGENTE */
 .modal-overlay {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.4);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(24, 45, 20, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 2000;
+    padding: 15px;
 }
 
 .modal-window {
     width: 440px;
+    max-width: 100%;
 }
 
 .dialog-content {
@@ -234,28 +266,67 @@ input[type="password"]:focus {
     flex-grow: 1;
 }
 
+/* TARJETAS NUTRICIONALES */
 .item-proteina-card {
-    background: #ffffff;
-    border: 1px solid #7f9db9;
-    padding: 6px;
-    margin-bottom: 6px;
+    background: #f7faf4;
+    border: 1px solid #b5cdaa;
+    border-radius: 5px;
+    padding: 9px;
+    margin-bottom: 7px;
+    color: #355c30;
 }
 
 .total-proteina-box {
-    background: #fff8e5;
-    border: 1px solid #e59700;
-    padding: 8px;
-    margin-top: 8px;
+    background: #e8f1e3;
+    border: 1px solid #7b9e70;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
     font-weight: bold;
-    color: #000;
+    color: #355c30;
     text-align: center;
 }
 
+/* MENSAJES DEL SISTEMA */
 .status-box {
-    margin-top: 10px;
-    padding: 6px;
-    border: 1px solid #aca899;
-    background: #ffffcc;
+    margin-top: 12px;
+    padding: 9px;
+    border: 1px solid #a7c69c;
+    border-radius: 5px;
+    background: #edf5e8;
+    color: #355c30;
     font-weight: bold;
     text-align: center;
 }
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        align-items: center;
+    }
+
+    .window,
+    .window-large {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .catalogo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .field-row {
+        flex-wrap: wrap;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+    }
+
+    .title-bar-text {
+        font-size: 12px;
+    }
+}
+
