@@ -4,8 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import os
 
-app = FastAPI(title="Sistema Frutal Windows XP Edition")
-
+app = FastAPI(title="FrutaMix - Sistema de Selección")
 # Configuración CORS
 app.add_middleware(
     CORSMiddleware,
@@ -30,14 +29,14 @@ class SeleccionRequest(BaseModel):
 # Catálogo de frutas     
 CATALOGO_FRUTAS = [
     {"id": 1, "nombre": "Manzana", "proteina": "0.3g"},
-    {"id": 2, "nombre": " Banano", "proteina": "1.1g"},
-    {"id": 3, "nombre": " Fresa", "proteina": "0.7g"},
-    {"id": 4, "nombre": " Mango", "proteina": "0.8g"},
-    {"id": 5, "nombre": " Piña", "proteina": "0.5g"},
+    {"id": 2, "nombre": "Banano", "proteina": "1.1g"},
+    {"id": 3, "nombre": "Fresa", "proteina": "0.7g"},
+    {"id": 4, "nombre": "Mango", "proteina": "0.8g"},
+    {"id": 5, "nombre": "Piña", "proteina": "0.5g"},
     {"id": 6, "nombre": "Naranja", "proteina": "0.9g"},
-    {"id": 7, "nombre": " Papaya", "proteina": "0.5g"},
-    {"id": 8, "nombre": " Kiwi", "proteina": "1.1g"},
-    {"id": 9, "nombre": " Arándano", "proteina": "0.7g"}
+    {"id": 7, "nombre": "Papaya", "proteina": "0.5g"},
+    {"id": 8, "nombre": "Kiwi", "proteina": "1.1g"},
+    {"id": 9, "nombre": "Uvas", "proteina": "0.6g"}
 ]
 
 frutas_seleccionadas = []
@@ -47,7 +46,7 @@ def login(req: LoginRequest):
     if not req.username.strip() or not req.password.strip():
         raise HTTPException(status_code=400, detail="Escriba usuario y contraseña.")
     return {
-        "mensaje": "Bienvenido a Windows XP",
+        "mensaje": "Inicio de sesión exitoso",
         "access_token": "token_winxp_demo",
         "usuario": req.username
     }
@@ -76,7 +75,7 @@ def agregar_fruta(req: SeleccionRequest):
     completado = len(frutas_seleccionadas) == 3
 
     return {
-        "mensaje": f"Se añadió {fruta['nombre']} al sistema.",
+        "mensaje": f"{fruta['nombre']} fue agregada correctamente.",
         "seleccion": frutas_seleccionadas,
         "completado": completado
     }
@@ -96,7 +95,7 @@ def cambiar_fruta(posicion: int, req: SeleccionRequest):
 
     frutas_seleccionadas[posicion] = fruta_nueva
     return {
-        "mensaje": "Fruta reemplazada.",
+        "mensaje": "La fruta seleccionada fue actualizada.",
         "seleccion": frutas_seleccionadas
     }
 
@@ -107,6 +106,6 @@ def eliminar_fruta(posicion: int):
 
     fruta_eliminada = frutas_seleccionadas.pop(posicion)
     return {
-        "mensaje": f"Se quitó {fruta_eliminada['nombre']}.",
+        "mensaje": f"{fruta_eliminada['nombre']} fue eliminada de la selección.",
         "seleccion": frutas_seleccionadas
     }
