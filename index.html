@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Frutas - Windows XP</title>
+    <title>FrutaMix - Catálogo Nutricional</title>
     <link rel="stylesheet" href="frontend/css/styles.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <!-- VISTA 1: INICIO DE SESIÓN -->
     <div id="loginSection" class="window">
         <div class="title-bar">
-            <div class="title-bar-text">Inicio de Sesión de Licuadora Fz</div>
+            <div class="title-bar-text">Acceso al sistema FrutaMix</div>
             <div class="title-bar-controls">
                 <button aria-label="Close" class="win-btn-close">X</button>
             </div>
@@ -19,7 +19,7 @@
         <div class="window-body">
             <div class="welcome-banner">
                 <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/132.gif" alt="User" width="34" style="margin-right: 10px;">
-                <span><- Ditto". Escriba su usuario y contraseña para iniciar sesión</span>
+                <span>Ingrese sus datos para acceder al catálogo de frutas.</span>
             </div>
             
             <form id="loginForm">
@@ -45,7 +45,7 @@
     <!-- VISTA 2: PANEL DE FRUTAS Y SELECCIÓN -->
     <div id="crudSection" class="window window-large hidden">
         <div class="title-bar">
-            <div class="title-bar-text">Catálogo de Frutas y Proteínas - Licuadora Fz</div>
+            <div class="title-bar-text">Catálogo Nutricional - FrutaMix</div>
             <div class="title-bar-controls">
                 <button aria-label="Close" class="win-btn-close" id="btnLogout">X</button>
             </div>
@@ -53,19 +53,19 @@
 
         <div class="window-body">
             <div class="xp-toolbar">
-                <span id="contadorTexto">Seleccione exactamente 3 frutas (0/3)</span>
+                <span id="contadorTexto">Elige 3 frutas para tu combinación (0/3)</span>
                 
             </div>
 
             <fieldset class="xp-groupbox">
-                <legend>Catálogo Disponible</legend>
+                <legend>Frutas disponibles</legend>
                 <div id="catalogoGrid" class="catalogo-grid">
                     <!-- Se carga dinámicamente -->
                 </div>
             </fieldset>
 
             <fieldset class="xp-groupbox" style="margin-top: 15px;">
-                <legend>Tus 3 Frutas Seleccionadas</legend>
+                <legend>Mi selección de frutas</legend>
                 <ul id="listaSeleccionadas" class="xp-list">
                     <!-- Se carga dinámicamente -->
                 </ul>
@@ -79,7 +79,7 @@
     <div id="modalConsumo" class="modal-overlay hidden">
         <div class="window modal-window">
             <div class="title-bar">
-                <div class="title-bar-text">Información Proteica y Combinación</div>
+                <div class="title-bar-text">Resumen nutricional de tu combinación</div>
                 <div class="title-bar-controls">
                     <button aria-label="Close" class="win-btn-close id-close-modal">X</button>
                 </div>
@@ -88,7 +88,7 @@
                 <div class="dialog-content">
                     <div class="dialog-icon">ℹ️</div>
                     <div class="dialog-text">
-                        <p style="font-weight: bold; margin-bottom: 8px;">Resumen Nutricional Calculado:</p>
+                        <p style="font-weight: bold; margin-bottom: 8px;">Información nutricional:</p>
                         <div id="modalBody">
                             <!-- Contenido proteico -->
                         </div>
