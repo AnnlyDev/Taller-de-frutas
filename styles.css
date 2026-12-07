@@ -1,0 +1,261 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', 'Segoe UI', Geneva, sans-serif;
+    font-size: 11px;
+}
+
+body {
+    background: #0055ea url('https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%2(Windows_XP%).png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* VENTANA ESTILO WINDOWS XP */
+.window {
+    background: #ece9d8;
+    border: 3px solid #0055ea;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    width: 360px;
+}
+
+.window-large {
+    width: 580px;
+}
+
+/* BARRA DE TÍTULO ARO AZUL LUNA */
+.title-bar {
+    background: linear-gradient(to bottom, #0058e6 0%, #3a93ff 8%, #0055ea 25%, #0045cc 100%);
+    padding: 3px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.title-bar-text {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 12px;
+    text-shadow: 1px 1px 1px #000;
+}
+
+.win-btn-close {
+    background: linear-gradient(to bottom, #e7664c 0%, #c0280a 100%);
+    border: 1px solid #ffffff;
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.win-btn-close:hover {
+    background: #f0300a;
+}
+
+.window-body {
+    padding: 12px;
+}
+
+.welcome-banner {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #7f9db9;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+/* CAMPOS DE FORMULARIO CON RELIEVE INVERTIDO */
+.field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.field-row label {
+    font-weight: bold;
+    color: #000;
+}
+
+input[type="text"],
+input[type="password"] {
+    border: 2px solid #7f9db9;
+    padding: 4px;
+    background-color: #ffffff;
+    outline: none;
+    width: 220px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #e59700;
+}
+
+/* BOTONES ESTILO XP */
+.xp-button {
+    background: linear-gradient(to bottom, #ffffff 0%, #ece9d8 86%, #d8d0c5 100%);
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    padding: 4px 14px;
+    cursor: pointer;
+    font-weight: normal;
+    color: #000;
+    box-shadow: inset 0 -1px 2px rgba(0,0,0,0.2);
+}
+
+.xp-button:hover {
+    background: linear-gradient(to bottom, #fff8e5 0%, #fbe1a1 86%, #f6c867 100%);
+    border-color: #e59700;
+}
+
+.xp-button.primary {
+    font-weight: bold;
+    border-width: 2px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+/* BARRA DE HERRAMIENTAS Y GROUPBOX */
+.xp-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1efe2;
+    border: 1px solid #aca899;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+}
+
+.xp-groupbox {
+    border: 1px solid #d0d0bf;
+    border-radius: 4px;
+    padding: 10px;
+    background: #fbfbf9;
+}
+
+.xp-groupbox legend {
+    color: #003399;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+/* REJILLA DE FRUTAS */
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.fruta-xp-btn {
+    background: #ffffff;
+    border: 1px solid #7f9db9;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.fruta-xp-btn:hover {
+    background: #e5f1fb;
+    border-color: #0054e3;
+}
+
+.fruta-xp-btn.selected {
+    background: #316ac5;
+    color: #ffffff;
+    border-color: #002d96;
+}
+
+/* LISTA SELECCIONADA */
+.xp-list {
+    list-style: none;
+}
+
+.xp-item {
+    background: #ffffff;
+    border: 1px solid #7f9db9;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* MODAL / DIÁLOGO */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-window {
+    width: 440px;
+}
+
+.dialog-content {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.dialog-icon {
+    font-size: 28px;
+}
+
+.dialog-text {
+    flex-grow: 1;
+}
+
+.item-proteina-card {
+    background: #ffffff;
+    border: 1px solid #7f9db9;
+    padding: 6px;
+    margin-bottom: 6px;
+}
+
+.total-proteina-box {
+    background: #fff8e5;
+    border: 1px solid #e59700;
+    padding: 8px;
+    margin-top: 8px;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+}
+
+.status-box {
+    margin-top: 10px;
+    padding: 6px;
+    border: 1px solid #aca899;
+    background: #ffffcc;
+    font-weight: bold;
+    text-align: center;
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Frutas - Windows XP</title>
+    <link rel="stylesheet" href="frontend/css/styles.css">
+</head>
+<body>
+
+    <!-- VISTA 1: INICIO DE SESIÓN -->
+    <div id="loginSection" class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">Inicio de Sesión de Licuadora Fz</div>
+            <div class="title-bar-controls">
+                <button aria-label="Close" class="win-btn-close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="welcome-banner">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/shiny/132.gif" alt="User" width="34" style="margin-right: 10px;">
+                <span><- Ditto". Escriba su usuario y contraseña para iniciar sesión</span>
+            </div>
+            
+            <form id="loginForm">
+                <div class="field-row">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" required autocomplete="off">
+                </div>
+
+                <div class="field-row">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" required>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" class="xp-button primary">Aceptar</button>
+                </div>
+            </form>
+
+            <div id="loginMsg" class="status-box hidden"></div>
+        </div>
+    </div>
+
+    <!-- VISTA 2: PANEL DE FRUTAS Y SELECCIÓN -->
+    <div id="crudSection" class="window window-large hidden">
+        <div class="title-bar">
+            <div class="title-bar-text">Catálogo de Frutas y Proteínas - Licuadora Fz</div>
+            <div class="title-bar-controls">
+                <button aria-label="Close" class="win-btn-close" id="btnLogout">X</button>
+            </div>
+        </div>
+
+        <div class="window-body">
+            <div class="xp-toolbar">
+                <span id="contadorTexto">Seleccione exactamente 3 frutas (0/3)</span>
+                
+            </div>
+
+            <fieldset class="xp-groupbox">
+                <legend>Catálogo Disponible</legend>
+                <div id="catalogoGrid" class="catalogo-grid">
+                    <!-- Se carga dinámicamente -->
+                </div>
+            </fieldset>
+
+            <fieldset class="xp-groupbox" style="margin-top: 15px;">
+                <legend>Tus 3 Frutas Seleccionadas</legend>
+                <ul id="listaSeleccionadas" class="xp-list">
+                    <!-- Se carga dinámicamente -->
+                </ul>
+            </fieldset>
+
+            <div id="crudMsg" class="status-box hidden"></div>
+        </div>
+    </div>
+
+    <!-- MODAL ESTILO VENTANA EMERGENTE DE WINDOWS XP -->
+    <div id="modalConsumo" class="modal-overlay hidden">
+        <div class="window modal-window">
+            <div class="title-bar">
+                <div class="title-bar-text">Información Proteica y Combinación</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Close" class="win-btn-close id-close-modal">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="dialog-content">
+                    <div class="dialog-icon">ℹ️</div>
+                    <div class="dialog-text">
+                        <p style="font-weight: bold; margin-bottom: 8px;">Resumen Nutricional Calculado:</p>
+                        <div id="modalBody">
+                            <!-- Contenido proteico -->
+                        </div>
+                    </div>
+                </div>
+                <div class="button-row" style="margin-top: 15px; text-align: right;">
+                    <button id="btnCerrarModal" class="xp-button primary">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="frontend/js/app.js"></script>
+</body>
+</html>
